@@ -2,7 +2,6 @@ package infrastructure
 
 import (
 	"context"
-	"errors"
 	"fmt"
 	"github.com/aws/aws-sdk-go-v2/aws"
 	"github.com/aws/aws-sdk-go-v2/feature/dynamodb/attributevalue"
@@ -37,7 +36,7 @@ func (a *AWS) GetReaction(id string) (database.Reaction, error) {
 
 	// 取得結果を確認
 	if output.Item == nil {
-		return database.Reaction{}, errors.New("not found")
+		return database.Reaction{}, ErrNotFound
 	}
 
 	reaction := database.Reaction{}

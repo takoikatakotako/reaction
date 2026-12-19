@@ -2,7 +2,6 @@ package infrastructure
 
 import (
 	"context"
-	"errors"
 	"github.com/aws/aws-sdk-go-v2/aws"
 	"github.com/aws/aws-sdk-go-v2/feature/dynamodb/attributevalue"
 	"github.com/aws/aws-sdk-go-v2/service/dynamodb"
@@ -33,7 +32,7 @@ func (a *AWS) GetNotice(id string) (database.Notice, error) {
 	}
 
 	if output.Item == nil {
-		return database.Notice{}, errors.New("not found")
+		return database.Notice{}, ErrNotFound
 	}
 
 	notice := database.Notice{}

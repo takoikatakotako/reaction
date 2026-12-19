@@ -36,9 +36,7 @@ func (a *Reaction) GetReactionGet(c echo.Context) error {
 	}
 	reaction, err := a.Service.GetReaction(in)
 	if err != nil {
-		slog.Error(err.Error())
-		res := response.Message{Message: "Error!"}
-		return c.JSON(http.StatusInternalServerError, res)
+		return detailError(c, err)
 	}
 
 	res := convertToResponseReaction(reaction)

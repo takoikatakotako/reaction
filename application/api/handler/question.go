@@ -36,9 +36,7 @@ func (q *Question) GetQuestionGet(c echo.Context) error {
 	}
 	question, err := q.Service.GetQuestion(in)
 	if err != nil {
-		slog.Error(err.Error())
-		res := response.Message{Message: "Error!"}
-		return c.JSON(http.StatusInternalServerError, res)
+		return detailError(c, err)
 	}
 
 	res := convertToResponseQuestion(question)

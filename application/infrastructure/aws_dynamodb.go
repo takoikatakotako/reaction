@@ -1,9 +1,13 @@
 package infrastructure
 
 import (
+	"errors"
 	"github.com/aws/aws-sdk-go-v2/aws"
 	"github.com/aws/aws-sdk-go-v2/service/dynamodb"
 )
+
+// ErrNotFound は、指定した ID の項目がないとき。
+var ErrNotFound = errors.New("not found")
 
 // ローカル開発では DynamoDB Local を使う（LocalStack の代替、#137）
 const LocalDynamoDBEndpoint = "http://localhost:8000"

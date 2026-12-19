@@ -2,7 +2,6 @@ package infrastructure
 
 import (
 	"context"
-	"errors"
 	"fmt"
 	"github.com/aws/aws-sdk-go-v2/aws"
 	"github.com/aws/aws-sdk-go-v2/feature/dynamodb/attributevalue"
@@ -33,7 +32,7 @@ func (a *AWS) GetQuestion(id string) (database.Question, error) {
 	}
 
 	if output.Item == nil {
-		return database.Question{}, errors.New("not found")
+		return database.Question{}, ErrNotFound
 	}
 
 	question := database.Question{}
